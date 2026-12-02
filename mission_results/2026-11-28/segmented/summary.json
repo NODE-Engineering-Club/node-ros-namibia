@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-28",
+  "recordings": [
+    "2026-11-28-06-20",
+    "2026-11-28-06-34",
+    "2026-11-28-06-39-1",
+    "2026-11-28-06-39"
+  ],
+  "input_points": {
+    "seabed": 3884861,
+    "water_column": 1480,
+    "filtered_out": 239415
+  },
+  "total_clusters": 27112,
+  "counts_by_class": {
+    "seabed_texture": 1,
+    "cement_block": 7,
+    "kelp": 27104
+  },
+  "kelp": {
+    "confirmed_plant_count": 3331,
+    "all_holdfast_cells": 27104,
+    "tree_edges": 49507,
+    "confirmed_length_m": {
+      "min": 0.3,
+      "median": 1.11,
+      "max": 10.75,
+      "p5_p95": [
+        0.37,
+        3.55
+      ]
+    },
+    "confirmation_rule": ">= 3 points, >= 2 pings, and a >= 0.3 m base-to-tip length"
+  },
+  "net_or_mooring_grid": "Not detected. See this module's docstring for the two approaches tried (seabed relief; fixed-depth water-column sheet) and the evidence against both. The 3D viewer renders an explicitly inferred reference line between cement_block anchors, not a sonar detection.",
+  "method": "Processed once across every recording of the date pooled together. cement_block / seabed_texture: seabed micro-relief (fine 0.3m cells vs coarse 3.0m regional trend) over the combined seabed cloud, bumps (relief 0.05-1.5 m) grouped by DBSCAN(eps=1.8m, min_samples=4) on (east, north); a group narrower than 2.5m is 'cement_block', wider is 'seabed_texture' (not a confident block or net finding). kelp: candidates (clear of the local surface by > 0.4m) are binned onto a 0.5m holdfast grid (a fixed grid, not density-based clustering, specifically because density-based clustering percolated the dense canopy into single blobs of thousands of points in two earlier attempts). Within each cell, points are binned into 0.3m depth layers and, within a layer, sub-clustered at 0.15m to find distinct stipe positions; each layer's cluster(s) connect to the nearest cluster in the nearest non-empty layer below, bridging sonar-sampling gaps instead of reporting a break \u2014 but only up to 0.75m: a gap wider than that is not bridged, so a stretch with no detections that large splits one cell into separate reported plants instead of one tube spanning a gap the data does not support (measured on 2026-11-28: without this cap, 11.6% of edges already exceeded 1 m, one reaching 10.6 m \u2014 effectively one unbroken jump across a plant's entire height). Layers also naturally branch wherever one actually splits \u2014 matching how giant kelp (Macrocystis) really grows, several stipes off one holdfast. length_m is the full depth span of the resulting (gap-capped) tree. A tree only counts as confirmed if, in addition, its own deepest point ('root') sits within 1.5m of the local seabed \u2014 a tree whose root is higher than that has nothing detected below it at all, i.e. is floating, not attached to anything (height-above-seabed has no clean statistical gap between 'rooted' and 'floating' on 2026-11-28, so this is a documented judgment call, not a measured threshold)."
+}

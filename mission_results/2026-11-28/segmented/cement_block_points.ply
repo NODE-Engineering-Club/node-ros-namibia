@@ -1,0 +1,14 @@
+ply
+format binary_little_endian 1.0
+comment metres from home -26.6405465,15.1588228; x east y north z up
+element vertex 14
+property float x
+property float y
+property float z
+property uchar red
+property uchar green
+property uchar blue
+end_header
+Ä±Å|Dö(,Áxxx®±Å`‰D
+×+Áxxxå±Å`D
+×+Áxxx@±Å¶tDö(,Áxxxñ±Å„RDö(,Áxxx±ÅÒ÷C¤p-Áxxx•±ÅE÷C¸-Áxxx™±Åv÷C¤p-Áxxxd±ÅÈ÷Cš™-Áxxx<±ÅğkõC®G-Áxxx¹¦®Å´PDÃõ6Áxxx`¤®ÅíhD{4Áxxx¥®ÅyªD…7ÁxxxLä¬ÅbûC×£0Áxxx
